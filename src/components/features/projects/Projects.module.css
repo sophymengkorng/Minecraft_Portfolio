@@ -437,8 +437,10 @@
     transform 0.3s var(--ease-snap);
 }
 
-/* Not a link itself — it labels the card's stretched link. */
+/* Layered above the stretched title link so it stays its own click target. */
 .visit {
+  position: relative;
+  z-index: 1;
   background: var(--accent);
   color: var(--accent-contrast);
   box-shadow:
@@ -448,6 +450,11 @@
 
 .card[data-linked]:hover .visit {
   transform: translate(2px, -2px);
+}
+
+.visit:hover {
+  background: var(--ink);
+  color: var(--bg);
 }
 
 /* Layered above the stretched link so it stays its own click target. */

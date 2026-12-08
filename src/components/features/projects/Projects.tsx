@@ -229,10 +229,17 @@ function ProjectCard({ project, variant }: { project: Project; variant: Variant 
         {(linked || project.repoHref) && (
           <span className={styles.actions}>
             {linked && (
-              <span className={styles.visit} aria-hidden="true">
+              <a
+                className={styles.visit}
+                href={project.href!}
+                data-project-link={project.hrefLink ?? undefined}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Visit
                 <ArrowUpRightIcon />
-              </span>
+                <span className="sr-only"> {project.name} live project (opens in a new tab)</span>
+              </a>
             )}
             {project.repoHref && (
               <a
